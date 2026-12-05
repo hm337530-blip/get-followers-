@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get Followers | Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090910;color:#f5f3ff;font-family:Arial,sans-serif}
+header{height:65px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;background:#12111d;border-bottom:1px solid #29243b;position:sticky;top:0;z-index:2}
+.logo{font-size:20px;font-weight:800;color:#a78bfa}
+.logo span{color:white}
+button,select,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 15px;background:#8055ef;color:white;font-weight:bold}
+button:hover{opacity:.9}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+aside{width:215px;background:#11101a;padding:20px 13px;border-right:1px solid #29243b}
+.menu{display:block;width:100%;text-align:left;background:transparent;color:#bcb5d0;margin:5px 0}
+.menu.active,.menu:hover{background:#28203e;color:#c4aaff}
+main{padding:25px;width:100%;max-width:1150px;margin:auto}
+h1{font-size:27px;margin:0 0 7px}
+.muted{color:#a49bb8;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.card{background:#171522;border:1px solid #302844;padding:19px;border-radius:13px}
+.card small{color:#aaa0bd}
+.number{font-size:25px;font-weight:bold;margin-top:12px}
+.purple{color:#b69aff}
+.panel{background:#171522;border:1px solid #302844;padding:20px;border-radius:13px;margin:17px 0}
+h2{font-size:19px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.service{background:#211c31;padding:17px;border:1px solid #3a2e55;border-radius:11px}
+.service p{font-size:13px;color:#b9b0c9;line-height:1.5}
+.price{font-weight:bold;color:#c5aaff;margin:12px 0}
+input,select{width:100%;padding:12px;margin:7px 0 14px;border-radius:8px;background:#0f0e18;color:white;border:1px solid #39324b}
+label{font-size:13px;color:#c9c0d8}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid #302844}
+th{color:#bba7ff}
+.status{color:#b9e8c7}
+.hidden{display:none!important}
+.notice{background:#29203c;border:1px solid #60439b;padding:12px;border-radius:9px;color:#d9caff;font-size:13px;line-height:1.5}
+footer{text-align:center;color:#807990;font-size:12px;padding:25px}
+@media(max-width:650px){
+.layout{display:block}
+aside{width:100%;display:flex;overflow-x:auto;padding:8px}
+.menu{width:auto;white-space:nowrap;margin:0 3px;font-size:12px}
+main{padding:17px 13px}
+.cards{grid-template-columns:1fr 1fr}
+.grid{grid-template-columns:1fr}
+h1{font-size:23px}
+table{font-size:11px}
+th,td{padding:10px 5px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">GET <span>FOLLOWERS</span></div>
+<button onclick="switchRole()">Switch View</button>
+</header>
+
+<div class="layout">
+<aside>
+<button class="menu active" onclick="showPage('home',this)">🏠 Dashboard</button>
+<button class="menu" onclick="showPage('services',this)">📱 Services</button>
+<button class="menu" onclick="showPage('orders',this)">📦 My Orders</button>
+<button class="menu" onclick="showPage('wallet',this)">💰 Wallet</button>
+<button class="menu" onclick="showPage('admin',this)">⚙️ Admin Preview</button>
+</aside>
+
+<main>
+<div class="notice" id="demoNotice">
+Demo preview: Sample data only. No real payments or orders are processed yet.
+</div>
+
+<section id="home">
+<h1>Welcome back! 👋</h1>
+<p class="muted">Aapke growth dashboard mein swagat hai.</p>
+<div class="cards">
+<div class="card"><small>Wallet Balance</small><div class="number">₹1,000</div></div>
+<div class="card"><small>Total Orders</small><div class="number">12</div></div>
+<div class="card"><small>Completed</small><div class="number purple">9</div></div>
+</div>
+<div class="panel">
+<h2>Quick Services</h2>
+<div class="grid">
+<div class="service"><b>🎬 Reels Editing</b><p>Professional short video editing</p></div>
+<div class="service"><b>📢 Meta Ads</b><p>Campaign setup and management</p></div>
+<div class="service"><b>🤝 Influencer Marketing</b><p>Creator campaigns and collaborations</p></div>
+<div class="service"><b>📸 Content Creation</b><p>Photos, videos and content strategy</p></div>
+</div>
+</div>
+</section>
+
+<section id="services" class="hidden">
+<h1>Our Services</h1>
+<p class="muted">Choose a service for your business.</p>
+<div class="grid">
+<div class="service"><h3>🎬 Reels Editing</h3><p>Short-form video editing for Instagram and YouTube.</p><div class="price">Starting ₹299 / video</div></div>
+<div class="service"><h3>📢 Meta Ads Management</h3><p>Campaign setup, targeting and reporting. Ad spend separate.</p><div class="price">Starting ₹999 / campaign</div></div>
+<div class="service"><h3>🤝 Influencer Campaign</h3><p>Creator discovery and promotional coordination.</p><div class="price">Custom quotation</div></div>
+<div class="service"><h3>📸 Content Creation</h3><p>Social media photos, videos and creative concepts.</p><div class="price">Custom quotation</div></div>
+</div>
+<div class="panel">
+<h2>Request a Service</h2>
+<label>Choose service</label>
+<select id="serviceChoice">
+<option>Reels Editing</option>
+<option>Meta Ads Management</option>
+<option>Influencer Campaign</option>
+<option>Content Creation</option>
+</select>
+<label>Instagram / Website URL</label>
+<input placeholder="Paste your public profile or website link">
+<label>Your requirements</label>
+<input placeholder="Tell us what you need">
+<button onclick="requestService()">Submit Request</button>
+<p id="requestMessage" class="muted"></p>
+</div>
+</section>
+
+<section id="orders" class="hidden">
+<h1>My Orders</h1>
+<p class="muted">Aapke service requests yahan dikhenge.</p>
+<div class="panel">
+<table>
+<tr><th>Order</th><th>Service</th><th>Status</th></tr>
+<tr><td>#GF1001</td><td>Reels Editing</td><td class="status">Completed</td></tr>
+<tr><td>#GF1002</td><td>Content Creation</td><td>Processing</td></tr>
+<tr><td>#GF1003</td><td>Meta Ads</td><td>Pending</td></tr>
+</table>
+</div>
+</section>
+
+<section id="wallet" class="hidden">
+<h1>My Wallet</h1>
+<div class="panel">
+<small class="muted">Demo Wallet Balance</small>
+<div class="number purple">₹1,000.00</div>
+<p class="muted">Actual deposits will be enabled after secure payment integration.</p>
+<h2>Payment Request</h2>
+<label>Amount (₹)</label>
+<input type="number" id="amount" placeholder="Enter amount">
+<button onclick="paymentRequest()">Request Payment</button>
+<p id="paymentMessage" class="muted"></p>
+</div>
+</section>
+
+<section id="admin" class="hidden">
+<h1>Admin Dashboard</h1>
+<p class="muted">Admin interface preview – sample figures only.</p>
+<div class="cards">
+<div class="card"><small>Total Customers</small><div class="number">125</div></div>
+<div class="card"><small>Total Requests</small><div class="number">84</div></div>
+<div class="card"><small>Gross Revenue</small><div class="number purple">₹24,500</div></div>
+</div>
+<div class="panel">
+<h2>Recent Requests</h2>
+<table>
+<tr><th>Customer</th><th>Service</th><th>Status</th></tr>
+<tr><td>Customer 01</td><td>Reels Editing</td><td>Pending</td></tr>
+<tr><td>Customer 02</td><td>Meta Ads</td><td>Processing</td></tr>
+<tr><td>Customer 03</td><td>Content Creation</td><td>Completed</td></tr>
+</table>
+</div>
+<div class="notice">Admin preview only. Real admin access, customer records, wallet adjustments and payment approvals require server-side authentication and database permissions.</div>
+</section>
+<footer>© 2026 Get Followers | Built with care by Roots Digital</footer>
+</main>
+</div>
+
+<script>
+let current='home';
+let adminMode=false;
+function showPage(page,button){
+ document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(page).classList.remove('hidden');
+ document.querySelectorAll('.menu').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
+ current=page;
+}
+function switchRole(){
+ adminMode=!adminMode;
+ showPage(adminMode?'admin':'home');
+ document.querySelectorAll('.menu').forEach(b=>b.classList.remove('active'));
+ document.querySelectorAll('.menu')[adminMode?4:0].classList.add('active');
+}
+function requestService(){
+ document.getElementById('requestMessage').textContent=
+ 'Demo request only. Secure account and database setup is coming next.';
+}
+function paymentRequest(){
+ let amount=Number(document.getElementById('amount').value);
+ document.getElementById('paymentMessage').textContent=
+ amount>0?'Demo only: ₹'+amount+' payment request not submitted.':'Please enter a valid amount.';
+}
+</script>
+</body>
+</html>
